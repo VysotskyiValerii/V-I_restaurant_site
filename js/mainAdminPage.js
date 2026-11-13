@@ -227,8 +227,8 @@ const sortOrdersData = (orders, column, direction) => {
         else if (column === 'table') { valA = a.table_number; valB = b.table_number; }
         else if (column === 'price') { valA = a.total_price; valB = b.total_price; }
         else if (column === 'items') { 
-            valA = a.dishes ? a.dishes.reduce((sum, d) => sum + d.quantity, 0) : 0; 
-            valB = b.dishes ? b.dishes.reduce((sum, d) => sum + d.quantity, 0) : 0; 
+            valA = a.dishes ? a.dishes.reduce((sum, d) => sum + Number(d.quantity), 0) : 0; 
+            valB = b.dishes ? b.dishes.reduce((sum, d) => sum + Number(d.quantity), 0) : 0; 
         }
         else if (column === 'datetime') { valA = a.updated_at; valB = b.updated_at; }
         else if (column === 'status') { valA = a.status_name; valB = b.status_name; }
@@ -370,7 +370,7 @@ const renderOrders = (orders) => {
         const row = document.createElement('tr');
         const orderIdFormatted = order.order_id ? `#${order.order_id.toString().padStart(3, '0')}` : '#000';
         const tableNum = order.table_number || '-';
-        const itemsCount = order.dishes ? order.dishes.reduce((sum, dish) => sum + dish.quantity, 0) : 0;
+        const itemsCount = order.dishes ? order.dishes.reduce((sum, dish) => sum + Number(dish.quantity), 0) : 0;
         const price = order.total_price || 0;
         const statusName = order.status_name || 'В роботі';
         const datetime = order.updated_at ? formatDateTime(order.updated_at) : '-';
