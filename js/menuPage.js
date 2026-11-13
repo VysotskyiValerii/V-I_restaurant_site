@@ -110,32 +110,47 @@ const renderCategoryButtons = (categories) => {
 };
 
 const renderDishes = (dishesInfo) => {
+    const container = document.querySelector(".dish-container");
+
     for (const dishInfo of dishesInfo) {
-        const container = document.querySelector(".dish-container")
+        const dishElement = document.createElement("div");
+        container.appendChild(dishElement);
 
-        const dishElement = document.createElement("div")
-        container.appendChild(dishElement)
+        const dishImg = document.createElement("img");
+        dishImg.src = dishInfo.image_path;
+        dishElement.appendChild(dishImg);
 
-        const dishImg = document.createElement("img")
-        dishImg.src = dishInfo.image_path
-        dishElement.appendChild(dishImg)
+        const dishName = document.createElement("h3");
+        dishName.textContent = dishInfo.name;
+        dishElement.appendChild(dishName);
 
-        const dishName = document.createElement("h3")
-        dishName.textContent = dishInfo.name
-        dishElement.appendChild(dishName)
+        const dishDescription = document.createElement("p");
+        dishDescription.textContent = dishInfo.description;
+        dishElement.appendChild(dishDescription);
 
-        const dishDescription = document.createElement("p")
-        dishDescription.textContent = dishInfo.description
-        dishElement.appendChild(dishDescription)
+        const dishPrice = document.createElement("span");
+        dishPrice.textContent = `${dishInfo.price}₴`;
+        dishElement.appendChild(dishPrice);
 
-        const dishPrice = document.createElement("span")
-        dishPrice.textContent = `${dishInfo.price}₴`
-        dishElement.appendChild(dishPrice)
+        const dishAppendBtn = document.createElement("button");
+        dishAppendBtn.textContent = "+ Додати";
+        dishAppendBtn.onclick = () => addDish(dishInfo);
 
-        const dishAppendBtn = document.createElement("button")
-        dishAppendBtn.textContent = "+ Додати"
-        dishAppendBtn.onclick = () => addDish(dishInfo)
-        dishElement.appendChild(dishAppendBtn)
+        if (dishInfo.is_available === "0") {
+            dishElement.classList.add("out-of-stock");
+            const outOfStockOverlay = document.createElement("div");
+            outOfStockOverlay.classList.add("out-of-stock-overlay");
+            
+            const badge = document.createElement("span");
+            badge.textContent = "Немає в наявності";
+            outOfStockOverlay.appendChild(badge);
+
+            dishElement.appendChild(outOfStockOverlay);
+
+            dishAppendBtn.disabled = true;
+        }
+
+        dishElement.appendChild(dishAppendBtn);
     }
 }
 
